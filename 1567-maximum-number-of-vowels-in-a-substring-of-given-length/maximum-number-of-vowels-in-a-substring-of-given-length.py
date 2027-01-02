@@ -1,15 +1,14 @@
 class Solution:
     def maxVowels(self, s: str, k: int) -> int:
         c = 0
-        maxi='-inf'
         for i in range(0,k):
-            if s[i] in 'aeiou':
+            if s[i] in 'aeiouAEIOU':
                 c+=1
             maxi=c
         for i in range(k,len(s)):
-            if s[i] in "aeiou":
+            if s[i] in "aeiouAEIOU":
                 c+=1
-            if s[i-k] in "aeiou":
+            if s[i-k] in "aeiouAEIOU":
                 c-=1
             maxi=max(maxi,c)
         return maxi
